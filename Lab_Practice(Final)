@@ -1,0 +1,201 @@
+
+Setting environment for using XAMPP for Windows.
+
+PC@ONI c:\xampp
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 8
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> create database bank_db;
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [(none)]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| bank_db            |
+| book               |
+| information_schema |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| st1_db             |
+| st_db              |
+| stu_db             |
+| studentdatabase    |
+| studentdb          |
+| studentdb1         |
+| studentdb2         |
+| test               |
++--------------------+
+14 rows in set (0.002 sec)
+
+MariaDB [(none)]> use bank_db;
+Database changed
+MariaDB [bank_db]> create table customer (
+    -> customer_id VARCHAR(20),
+    -> customer_name VARCHAR(30),
+    -> City VARCHAR(20)
+    -> );
+Query OK, 0 rows affected (0.005 sec)
+
+MariaDB [bank_db]> show tables;
++-------------------+
+| Tables_in_bank_db |
++-------------------+
+| customer          |
++-------------------+
+1 row in set (0.001 sec)
+
+MariaDB [bank_db]> create table account (
+    -> account_number VARCHAR(10),
+    -> customer_id VARCHAR(20),
+    -> balance INT
+    -> );
+Query OK, 0 rows affected (0.006 sec)
+
+MariaDB [bank_db]> show tables;
++-------------------+
+| Tables_in_bank_db |
++-------------------+
+| account           |
+| customer          |
++-------------------+
+2 rows in set (0.001 sec)
+
+MariaDB [bank_db]> INTERT INTO customer VALUES
+    -> ('C1', 'Arafat', 'Dhaka'),
+    -> ('C2', 'Nafis', 'Sylhet'),
+    -> ('C3', 'Rafi', 'Chittagong');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'INTERT INTO customer VALUES
+('C1', 'Arafat', 'Dhaka'),
+('C2', 'Nafis', 'Sylhe...' at line 1
+MariaDB [bank_db]> INSERT INTO customer VALUES
+    ->  ('C1', 'Arafat', 'Dhaka'),
+    -> ('C2', 'Nafis', 'Sylhet'),
+    -> ('C3', 'Rafi', 'Chittagong');
+Query OK, 3 rows affected (0.005 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MariaDB [bank_db]> select * from customer;
++-------------+---------------+------------+
+| customer_id | customer_name | City       |
++-------------+---------------+------------+
+| C1          | Arafat        | Dhaka      |
+| C2          | Nafis         | Sylhet     |
+| C3          | Rafi          | Chittagong |
++-------------+---------------+------------+
+3 rows in set (0.001 sec)
+
+MariaDB [bank_db]> INSERT INTO account VALUES
+    -> ('A1', 'C1', 500),
+    -> ('A2', 'C2', 800);
+Query OK, 2 rows affected (0.002 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+MariaDB [bank_db]> select * from customer,account;
++-------------+---------------+------------+----------------+-------------+---------+
+| customer_id | customer_name | City       | account_number | customer_id | balance |
++-------------+---------------+------------+----------------+-------------+---------+
+| C1          | Arafat        | Dhaka      | A1             | C1          |     500 |
+| C1          | Arafat        | Dhaka      | A2             | C2          |     800 |
+| C2          | Nafis         | Sylhet     | A1             | C1          |     500 |
+| C2          | Nafis         | Sylhet     | A2             | C2          |     800 |
+| C3          | Rafi          | Chittagong | A1             | C1          |     500 |
+| C3          | Rafi          | Chittagong | A2             | C2          |     800 |
++-------------+---------------+------------+----------------+-------------+---------+
+6 rows in set (0.000 sec)
+
+MariaDB [bank_db]>  select * from customer
+    ->  select * from customer;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'select * from customer' at line 2
+MariaDB [bank_db]>  select * from customer;
++-------------+---------------+------------+
+| customer_id | customer_name | City       |
++-------------+---------------+------------+
+| C1          | Arafat        | Dhaka      |
+| C2          | Nafis         | Sylhet     |
+| C3          | Rafi          | Chittagong |
++-------------+---------------+------------+
+3 rows in set (0.000 sec)
+
+MariaDB [bank_db]>  select * from account;
++----------------+-------------+---------+
+| account_number | customer_id | balance |
++----------------+-------------+---------+
+| A1             | C1          |     500 |
+| A2             | C2          |     800 |
++----------------+-------------+---------+
+2 rows in set (0.000 sec)
+
+MariaDB [bank_db]> SELECT c.customer_name, a.balance FROM customer c INNER JOIN account a ON c.customer_id = a.customer_id;
++---------------+---------+
+| customer_name | balance |
++---------------+---------+
+| Arafat        |     500 |
+| Nafis         |     800 |
++---------------+---------+
+2 rows in set (0.001 sec)
+
+MariaDB [bank_db]> SELECT * FROM customer c INNER JOIN account a ON c.customer_id = a.customer_id;
++-------------+---------------+--------+----------------+-------------+---------+
+| customer_id | customer_name | City   | account_number | customer_id | balance |
++-------------+---------------+--------+----------------+-------------+---------+
+| C1          | Arafat        | Dhaka  | A1             | C1          |     500 |
+| C2          | Nafis         | Sylhet | A2             | C2          |     800 |
++-------------+---------------+--------+----------------+-------------+---------+
+2 rows in set (0.001 sec)
+
+MariaDB [bank_db]> SELECT c.customer_name, a.balance FROM customer c LEFT JOIN account a ON c.customer_id = a.customer_id;
++---------------+---------+
+| customer_name | balance |
++---------------+---------+
+| Arafat        |     500 |
+| Nafis         |     800 |
+| Rafi          |    NULL |
++---------------+---------+
+3 rows in set (0.000 sec)
+
+MariaDB [bank_db]> SELECT * FROM customer c LEFT JOIN account a ON c.customer_id = a.customer_id;
++-------------+---------------+------------+----------------+-------------+---------+
+| customer_id | customer_name | City       | account_number | customer_id | balance |
++-------------+---------------+------------+----------------+-------------+---------+
+| C1          | Arafat        | Dhaka      | A1             | C1          |     500 |
+| C2          | Nafis         | Sylhet     | A2             | C2          |     800 |
+| C3          | Rafi          | Chittagong | NULL           | NULL        |    NULL |
++-------------+---------------+------------+----------------+-------------+---------+
+3 rows in set (0.000 sec)
+
+MariaDB [bank_db]> SELECT c.customer_name, a.balance FROM customer c RIGHT JOIN account a ON c.customer_id = a.customer_id;
++---------------+---------+
+| customer_name | balance |
++---------------+---------+
+| Arafat        |     500 |
+| Nafis         |     800 |
++---------------+---------+
+2 rows in set (0.000 sec)
+
+MariaDB [bank_db]> SELECT * FROM customer c RIGHT JOIN account a ON c.customer_id = a.customer_id;
++-------------+---------------+--------+----------------+-------------+---------+
+| customer_id | customer_name | City   | account_number | customer_id | balance |
++-------------+---------------+--------+----------------+-------------+---------+
+| C1          | Arafat        | Dhaka  | A1             | C1          |     500 |
+| C2          | Nafis         | Sylhet | A2             | C2          |     800 |
++-------------+---------------+--------+----------------+-------------+---------+
+2 rows in set (0.000 sec)
+
+MariaDB [bank_db]> SELECT MAX(balance) AS max_b, MIN(balance) AS min_b FROM account;
++-------+-------+
+| max_b | min_b |
++-------+-------+
+|   800 |   500 |
++-------+-------+
+1 row in set (0.000 sec)
+
+MariaDB [bank_db]>
